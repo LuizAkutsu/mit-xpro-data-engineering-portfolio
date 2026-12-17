@@ -1,0 +1,20 @@
+# MySQL (system of record) -> Debezium CDC (Spring Boot) -> MongoDB (change history)
+services:
+  mysqlserver:
+    build: ./mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    ports: ["3306:3306"]
+
+  some-mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+
+  cdc:
+    build: ./cdc-debezium
+    depends_on: [mysqlserver, some-mongo]
+    restart: on-failure
+    environment:
+      MYSQL_HOST: mysqlserver
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MONGO_URI: mongodb://some-mongo:27017

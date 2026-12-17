@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS posts (
+    id    VARCHAR(36) PRIMARY KEY,
+    stamp VARCHAR(20) NOT NULL
+);

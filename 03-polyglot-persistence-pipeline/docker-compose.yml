@@ -1,0 +1,28 @@
+# Four databases, four data models: relational, document, key-value, wide-column.
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      MYSQL_DATABASE: pluto
+    ports: ["3306:3306"]
+    volumes:
+      - ./init/mysql.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+
+  cassandra:
+    image: cassandra:4.1
+    ports: ["9042:9042"]
+    volumes:
+      - ./init:/init:ro
+    healthcheck:
+      test: ["CMD", "cqlsh", "-e", "describe keyspaces"]
+      interval: 15s
+      retries: 20

@@ -1,0 +1,24 @@
+# secrets
+.env
+*serviceAccountKey*.json
+*-adminsdk-*.json
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# java / node
+target/
+node_modules/
+
+# runtime artifacts
+*.dat
+dags/data/
+logs/
+plugins/
+mbta.csv
+data.json
+data.txt
+.DS_Store

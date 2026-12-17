@@ -1,0 +1,11 @@
+{% extends "index.html" %}
+
+{% block content %}
+    <h2>Books Purchased</h2>
+    <p>Thank you for purchasing the following books:</p>
+    <ul>
+        {% for book in selected_books %}
+            <li>{{ book.title }} by {{ book.author }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
